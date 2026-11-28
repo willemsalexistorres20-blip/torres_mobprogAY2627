@@ -1,4 +1,4 @@
-# flutter_application_1
+# Laboratory Activity 0A
 
 Laboratory Activity 0A: Flutter Installation and Project Setup
 Discussion
