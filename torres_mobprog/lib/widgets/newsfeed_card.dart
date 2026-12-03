@@ -9,14 +9,17 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final int numOfLikes;
   final bool hasImage;
+  final String? postImage;
   final String profilePic;
   final String currentUserProfilePic;
+
   const NewsFeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
     this.hasImage = false,
+    this.postImage,
     required this.date,
     required this.profilePic,
     required this.currentUserProfilePic,
@@ -71,11 +74,10 @@ class NewsFeedCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                Spacer(),
-                Icon(Icons.more_horiz),
+                const Spacer(),
+                const Icon(Icons.more_horiz),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(5)),
             CustomText(
               text: postContent,
@@ -85,92 +87,92 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
             if (hasImage)
               Image.asset(
-                'assets/images/post.jpg',
+                postImage ?? 'assets/images/catmeme.png',
                 width: double.infinity,
                 height: ScreenUtil().setHeight(300),
                 fit: BoxFit.cover,
               ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    TextButton.icon(
-                      onPressed: () {
-                        print('Liked');
-                      },
-                      icon: const Icon(
-                        Icons.favorite,
-                        color: FB_HEART,
-                      ),
-                      label: CustomText(
-                        text: numOfLikes.toString(),
-                        fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
-                      ),
-                    ),
-                    TextButton.icon(
-                      onPressed:() {},
-                      icon: const Icon(
-                        Icons.chat_bubble_outline,
-                        color: FB_DARK_PRIMARY,
-                      ),
-                      label: CustomText(
-                        text: 'Comment',
-                        fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
-                      ),
-                    ),
-                    TextButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.redo,
-                        color: FB_DARK_PRIMARY,
-                      ),
-                      label: CustomText(
-                        text: 'Share',
-                        fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
-                      ),
-                    ),
-                  ],
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextButton.icon(
+                  onPressed: () {
+                    print('Liked');
+                  },
+                  icon: const Icon(
+                    Icons.favorite,
+                    color: FB_HEART,
+                  ),
+                  label: CustomText(
+                    text: numOfLikes.toString(),
+                    fontSize: ScreenUtil().setSp(12),
+                    color: FB_DARK_PRIMARY,
+                  ),
                 ),
-
-                Row(
-                  children: [
-                  CircleAvatar(
-                    radius: 15,
-                    backgroundImage: AssetImage(currentUserProfilePic),
+                TextButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(
+                    Icons.chat_bubble_outline,
+                    color: FB_DARK_PRIMARY,
                   ),
-                  SizedBox(
-                    width: ScreenUtil().setWidth(10),
+                  label: CustomText(
+                    text: 'Comment',
+                    fontSize: ScreenUtil().setSp(12),
+                    color: FB_DARK_PRIMARY,
                   ),
-                  Expanded(
-                    child: Container(
-                      padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
-                      alignment: Alignment.centerLeft,
-                      height: ScreenUtil().setHeight(25),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[200],
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(ScreenUtil().setSp(10)),
-                        ),
-                      ),
-                      child: CustomText(
-                        text: 'Write a comment...',
-                        fontSize: ScreenUtil().setSp(11),
-                        color: Colors.grey
-                        ),
-                      ),
-                    ),
-                  ],
+                ),
+                TextButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(
+                    Icons.redo,
+                    color: FB_DARK_PRIMARY,
+                  ),
+                  label: CustomText(
+                    text: 'Share',
+                    fontSize: ScreenUtil().setSp(12),
+                    color: FB_DARK_PRIMARY,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 15,
+                  backgroundImage: AssetImage(currentUserProfilePic),
                 ),
                 SizedBox(
-                  height: ScreenUtil().setHeight(10),
+                  width: ScreenUtil().setWidth(10),
                 ),
-                CustomText(
-                  text: 'View comments',
-                  fontSize: ScreenUtil().setSp(12),
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black),
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
+                    alignment: Alignment.centerLeft,
+                    height: ScreenUtil().setHeight(25),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(ScreenUtil().setSp(10)),
+                      ),
+                    ),
+                    child: CustomText(
+                      text: 'Write a comment...',
+                      fontSize: ScreenUtil().setSp(11),
+                      color: Colors.grey,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: ScreenUtil().setHeight(10),
+            ),
+            CustomText(
+              text: 'View comments',
+              fontSize: ScreenUtil().setSp(12),
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
           ],
         ),
       ),
