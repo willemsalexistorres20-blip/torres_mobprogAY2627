@@ -87,7 +87,7 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
             if (hasImage)
               Image.asset(
-                postImage ?? 'assets/images/catmeme.png',
+                postImage ?? 'assets/images/post.jpg',
                 width: double.infinity,
                 height: ScreenUtil().setHeight(300),
                 fit: BoxFit.cover,

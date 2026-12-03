@@ -17,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   final List<String> _appBarTitles = [
-    'TeyvatGram',
+    'Fronty',
     'Notifications',
   ];
 
