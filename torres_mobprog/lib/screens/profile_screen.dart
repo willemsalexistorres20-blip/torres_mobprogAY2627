@@ -324,6 +324,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             fit: BoxFit.cover,
           ),
         ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            'assets/images/post5.jpg',
+            fit: BoxFit.cover,
+          ),
+        ),
       ],
     );
   }
