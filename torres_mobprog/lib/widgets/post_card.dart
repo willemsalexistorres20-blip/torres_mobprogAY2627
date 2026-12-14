@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -13,7 +13,7 @@ class NewsFeedCard extends StatelessWidget {
   final String profilePic;
   final String currentUserProfilePic;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -21,12 +21,35 @@ class NewsFeedCard extends StatelessWidget {
     this.hasImage = false,
     this.postImage,
     required this.date,
-    required this.profilePic,
-    required this.currentUserProfilePic,
+    this.profilePic = '',
+    this.currentUserProfilePic = '',
   });
+
+  Widget _buildAvatar(String? path, {required double radius}) {
+    final bool hasValidPath = path != null && path.trim().isNotEmpty;
+    if (!hasValidPath) {
+      return CircleAvatar(
+        radius: radius,
+        backgroundColor: Colors.grey[300],
+        child: Icon(Icons.person, color: Colors.white, size: radius * 1.2),
+      );
+    }
+    return CircleAvatar(
+      radius: radius,
+      backgroundImage: path.startsWith('http')
+          ? NetworkImage(path)
+          : AssetImage(path) as ImageProvider,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final bool hasValidPostImage =
+        postImage != null && postImage!.trim().isNotEmpty;
+    final bool showImage = hasImage || hasValidPostImage;
+    final String imageToDisplay =
+        hasValidPostImage ? postImage! : 'assets/images/post.jpg';
+
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
@@ -37,10 +60,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: AssetImage(profilePic),
-                ),
+                _buildAvatar(profilePic, radius: 20),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -85,13 +105,26 @@ class NewsFeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            if (hasImage)
-              Image.asset(
-                postImage ?? 'assets/images/post.jpg',
-                width: double.infinity,
-                height: ScreenUtil().setHeight(300),
-                fit: BoxFit.cover,
-              ),
+            if (showImage)
+              imageToDisplay.startsWith('http')
+                  ? Image.network(
+                      imageToDisplay,
+                      width: double.infinity,
+                      height: ScreenUtil().setHeight(300),
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                        'assets/images/post.jpg',
+                        width: double.infinity,
+                        height: ScreenUtil().setHeight(300),
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : Image.asset(
+                      imageToDisplay,
+                      width: double.infinity,
+                      height: ScreenUtil().setHeight(300),
+                      fit: BoxFit.cover,
+                    ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -137,10 +170,7 @@ class NewsFeedCard extends StatelessWidget {
             ),
             Row(
               children: [
-                CircleAvatar(
-                  radius: 15,
-                  backgroundImage: AssetImage(currentUserProfilePic),
-                ),
+                _buildAvatar(currentUserProfilePic, radius: 15),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),

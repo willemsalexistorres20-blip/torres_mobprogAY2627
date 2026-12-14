@@ -4,6 +4,7 @@ import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,6 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _appBarTitles = [
     'Fronty',
     'Notifications',
+    'Alec',
   ];
 
   @override
@@ -39,6 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -68,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onTappedBar(int value) {
-    if (value == 2) return;
+    if (value == 3) return;
     setState(() {
       _selectedIndex = value;
     });
